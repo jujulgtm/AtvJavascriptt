@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 03 - Estruturas Condicionais (IF e Else)</title>
+</head>
+<body>
+
+    <h2>Comparador de Números</h2>
+
+    <!-- Formulário para entrada dos números -->
+    <form onsubmit="return false;">
+        <label for="numero1">Número 1:</label>
+        <input type="number" id="numero1" placeholder="Digite o primeiro número">
+        <br><br>
+
+        <label for="numero2">Número 2:</label>
+        <input type="number" id="numero2" placeholder="Digite o segundo número">
+        <br><br>
+    </form>
+
+    <!-- Botão de verificação -->
+    <button type="button" onclick="verificar()">Verificar</button>
+
+    <!-- Parágrafo onde o resultado será exibido -->
+    <p id="resultado">Resultado: </p>
+
+    <script>
+        function verificar() {
+            // Captura os valores dos inputs e converte para número
+            let numero1 = Number(document.getElementById("numero1").value);
+            let numero2 = Number(document.getElementById("numero2").value);
+
+            // Estrutura condicional para comparar os números
+            if (numero1 > numero2) {
+                // Caso o primeiro número seja maior
+                document.getElementById("resultado").innerHTML = "O maior é: " + numero1;
+            } 
+            else if (numero2 > numero1) {
+                // Caso o segundo número seja maior
+                document.getElementById("resultado").innerHTML = "O maior é: " + numero2;
+            } 
+            else {
+                // Caso nenhum seja maior, logo são iguais
+                document.getElementById("resultado").innerHTML = "Os números são iguais!";
+            }
+        }
+    </script>
+
+    <!-- Exemplos de switch (resultado aparece no Console, F12) -->
+    <script src="Js/Script.js"></script>
+
+</body>
+</html>

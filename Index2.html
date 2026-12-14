@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 1 - Números de 1 a 200</title>
+</head>
+<body>
+
+    <h2>Contagem de 1 a 200</h2>
+    <p id="resultadoContagem"></p>
+
+    <script>
+        let texto = "";
+
+        // Laço que vai de 1 até 200
+        for (let i = 1; i <= 200; i++) {
+            texto += i + " ";
+        }
+
+        // Exibe todos os números no parágrafo
+        document.getElementById("resultadoContagem").innerHTML = texto;
+    </script>
+
+</body>
+</html>

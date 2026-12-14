@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabuada Fixa - Laço For</title>
+</head>
+<body>
+
+    <h2>Tabuada do 5</h2>
+    <p id="Tab"></p>
+
+    <script>
+        let resposta = "";
+
+        // Laço for de 0 a 10
+        for (let conte = 0; conte <= 10; conte++) {
+            // Concatena cada linha da tabuada com uma quebra de linha (<br>)
+            resposta += "5 x " + conte + " = " + (5 * conte) + "<br>";
+        }
+
+        // Insere o resultado final dentro do parágrafo
+        document.getElementById("Tab").innerHTML = resposta;
+    </script>
+
+</body>
+</html>

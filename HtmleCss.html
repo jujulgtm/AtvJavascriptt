@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulação de Estilos via DOM</title>
+    <style>
+        /* Estilos base */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            transition: background-color 0.4s ease;
+        }
+        .caixa {
+            background-color: #ffffff;
+            border: 2px solid #ccc;
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            border: none;
+            border-radius: 4px;
+            background-color: #007BFF;
+            color: white;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body id="corpo">
+
+    <h1>Demonstração de Estilos Dinâmicos (DOM)</h1>
+
+    <div class="caixa" id="meuTexto">
+        <p>Este texto e o fundo da página mudarão de estilo dinamicamente ao clicar nos botões abaixo.</p>
+    </div>
+
+    <!-- Botões de Controle -->
+    <div>
+        <button onclick="mudarModoEscuro()">Modo Escuro</button>
+        <button onclick="mudarModoClaro()">Modo Claro</button>
+        <button onclick="estilizarTexto()">Destacar Texto</button>
+        <button onclick="resetarEstilos()">Resetar</button>
+    </div>
+
+    <script>
+        // 1. Altera a cor de fundo da página inteira
+        function mudarModoEscuro() {
+            let corpo = document.getElementById("corpo");
+            corpo.style.backgroundColor = "#222222";
+            corpo.style.color = "#ffffff";
+        }
+
+        function mudarModoClaro() {
+            let corpo = document.getElementById("corpo");
+            corpo.style.backgroundColor = "#ffffff";
+            corpo.style.color = "#000000";
+        }
+
+        // 2. Altera propriedades de estilo de um elemento específico (caixa de texto)
+        function estilizarTexto() {
+            let caixa = document.getElementById("meuTexto");
+            caixa.style.backgroundColor = "#e7f3ff";
+            caixa.style.color = "#004085";
+            caixa.style.fontSize = "20px";
+            caixa.style.fontWeight = "bold";
+            caixa.style.borderColor = "#b8daff";
+        }
+
+        // 3. Reseta os estilos inline aplicados
+        function resetarEstilos() {
+            let corpo = document.getElementById("corpo");
+            let caixa = document.getElementById("meuTexto");
+
+            // Limpa as propriedades inline para retornar ao CSS original
+            corpo.style.backgroundColor = "";
+            corpo.style.color = "";
+            
+            caixa.style.backgroundColor = "";
+            caixa.style.color = "";
+            caixa.style.fontSize = "";
+            caixa.style.fontWeight = "";
+            caixa.style.borderColor = "";
+        }
+    </script>
+
+</body>
+</html>
